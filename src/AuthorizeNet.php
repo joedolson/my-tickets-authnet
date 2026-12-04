@@ -193,7 +193,7 @@ add_filter( 'cron_schedules', 'mta_add_cron_interval' );
  * @param int $post_id Post ID.
  */
 function mta_remove_card_data( $post_id ) {
-	$logs = get_post_meta( $post_id, '_error_log' );
+	$logs = get_post_meta( $post_id, '_error_log', false );
 	foreach ( $logs as $log ) {
 		$continue = false;
 		$data     = is_array( $log ) ? $log[3] : false;
@@ -247,8 +247,8 @@ function mt_authnet_messages( $message, $code ) {
 	if ( isset( $_GET['gateway'] ) && 'authorizenet' === $_GET['gateway'] ) {
 		$options = array_merge( mt_default_settings(), get_option( 'mt_settings' ) );
 		if ( 1 === (int) $code || 'thanks' === $code ) {
-			$receipt_id     = strip_tags( $_GET['receipt_id'] );
-			$transaction_id = strip_tags( $_GET['transaction_id'] );
+			$receipt_id     = wp_strip_all_tags( sanitize_text_field( $_GET['receipt_id'] ) );
+			$transaction_id = wp_strip_all_tags( sanitize_text_field( $_GET['transaction_id'] ) );
 			$receipt        = esc_url( add_query_arg( array( 'receipt_id' => $receipt_id ), get_permalink( $options['mt_receipt_page'] ) ) );
 			// Translators: Transaction ID, URL to receipt.
 			return sprintf( __( 'Thank you for your purchase! Your Authorize.net transaction id is: #%1$s. <a href="%2$s">View your receipt</a>', 'my-tickets-authnet' ), $transaction_id, $receipt );
