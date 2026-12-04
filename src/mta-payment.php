@@ -155,7 +155,7 @@ function my_tickets_authnet_process_payment() {
 							)
 						)
 					);
-					$redirect = add_query_arg( 'k', wp_create_nonce( 'mt_payment_action' ), $redirect );
+					$redirect       = add_query_arg( 'k', wp_create_nonce( 'mt_payment_action' ), $redirect );
 
 					if ( isset( $_POST['mt_shipping_street'] ) ) {
 						$ship_address = array(
