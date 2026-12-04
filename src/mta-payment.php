@@ -54,6 +54,7 @@ function my_tickets_authnet_process_payment() {
 					)
 				)
 			);
+			$redirect = add_query_arg( 'k', wp_create_nonce( 'mt_payment_action' ), $redirect );
 			wp_safe_redirect( $redirect );
 			// probably fraudulent: user attempted to change the amount paid. Raise fraud flag?
 		}
@@ -154,6 +155,7 @@ function my_tickets_authnet_process_payment() {
 							)
 						)
 					);
+					$redirect = add_query_arg( 'k', wp_create_nonce( 'mt_payment_action' ), $redirect );
 
 					if ( isset( $_POST['mt_shipping_street'] ) ) {
 						$ship_address = array(
@@ -183,6 +185,7 @@ function my_tickets_authnet_process_payment() {
 							)
 						)
 					);
+					$redirect = add_query_arg( 'k', wp_create_nonce( 'mt_payment_action' ), $redirect );
 				}
 			} else {
 				// failed; no response was returned.
