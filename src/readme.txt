@@ -3,7 +3,7 @@ Contributors: joedolson
 Donate link: https://www.joedolson.com/my-tickets/add-ons/
 Tags: my-tickets, authorize.net
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: trunk
 
@@ -24,6 +24,14 @@ New or updated translations are always appreciated. The translation files are in
 3. Go to My Tickets > Payment Settings and configure the Authorize.net payment gateway.
 
 == Changelog ==
+
+= 1.3.2 =
+
+* Change: Add nonce to payment action link (required in My Tickets as of 2.3.3)
+* Bug fix: Return an empty string if no response from license server.
+* Bug fix: Don't get payment ID from POST data, get from local copy.
+* Update: License info.
+* Update: EDD plugin updater class.
 
 = 1.3.1 =
 
