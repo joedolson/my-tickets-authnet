@@ -32,7 +32,7 @@ function my_tickets_authnet_process_payment() {
 		$authentication->setName( $authnet_options['api'] );
 		$authentication->setTransactionKey( $authnet_options['key'] );
 
-		$payment_id   = absint( $_POST['payment_id'] );
+		$payment_id   = mt_get_data( 'payment' );
 		$payer_email  = get_post_meta( $payment_id, '_email', true );
 		$paid         = get_post_meta( $payment_id, '_total_paid', true );
 		$payer_name   = get_the_title( $payment_id );
