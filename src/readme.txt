@@ -2,9 +2,10 @@
 Contributors: joedolson
 Donate link: https://www.joedolson.com/my-tickets/add-ons/
 Tags: my-tickets, authorize.net
-Requires at least: 6.4
+Requires at least: 6.7
 Tested up to: 7.2
-Requires PHP: 7.4
+Requires PHP: 8.0
+Requires Plugins: my-tickets
 Stable tag: trunk
 
 Support for Authorize.net in My Tickets.

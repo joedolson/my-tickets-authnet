@@ -8,9 +8,9 @@ Authorize.net Gateway for My Tickets for WordPress
 
 * Donate link: https://www.joedolson.com/donate/
 * Tags: ticketing, authorize.net, event management, events
-* Requires at least: 6.4
+* Requires at least: 6.7
 * Tested up to: 7.2
-* Requires PHP: 7.4
+* Requires PHP: 8.0
 * Stable tag: `1.3.2`
 * License: GPLv2
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
